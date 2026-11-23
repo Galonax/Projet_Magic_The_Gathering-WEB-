@@ -15,5 +15,5 @@ $twig = new Environment($loader, [
 
 $twig->addExtension(new DebugExtension());
 
-echo $twig->render('home.twig');
+echo $twig->render('home.twig',["username" =>'carte',"Titre"=>'Mon_super_site']);
 ?>
