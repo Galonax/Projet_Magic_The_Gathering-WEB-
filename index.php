@@ -16,11 +16,7 @@ $twig = new Environment($loader, [
 
 $twig->addExtension(new DebugExtension());
 
-echo $twig->render('home.twig',["username" =>'carte',"Titre"=>'Mon_super_site']);
-
-
 require_once 'vendor/autoload.php';
-
 
 $controller = new MainController($twig);
 $controller->index();
