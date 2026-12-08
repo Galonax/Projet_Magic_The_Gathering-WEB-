@@ -36,4 +36,10 @@ VALUES
  NULL,
  'La Foudre inflige 3 blessures à n''importe quelle cible.', 'Commune', NULL, NULL,
  'Magic 2010', 'Milivoj Ćeran',
- 'https://cards.scryfall.io/display/front/1/f/1f93e813-516d-43c6-a2f3-4196c18620a5.webp?1785282934');
+ 'https://cards.scryfall.io/display/front/1/f/1f93e813-516d-43c6-a2f3-4196c18620a5.webp?1785282934'),
+ 
+ ('01a25483-a4b4-7ee2-9cfb-744fa3df2022', 'Lotus Noir', '{0}', 'Artifact',
+ NULL,
+ 'Sacrifice this artifact: Add three mana of any one color.', 'Mytique', NULL, NULL,
+ 'Magic 2010', 'Chris Rahn',
+ 'https://cards.scryfall.io/display/front/b/d/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd.webp?1783939332');
