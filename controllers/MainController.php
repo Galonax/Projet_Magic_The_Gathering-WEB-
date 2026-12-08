@@ -2,6 +2,7 @@
 
 namespace controllers;
 
+use services\CardService;
 use Twig\Environment;
 
 class MainController
@@ -13,11 +14,15 @@ class MainController
         $this->templates = $templates;
     }
 
+    public function index() : void
+    {
+        $cardService = new CardService();
+        $cards = $cardService->getAllCards();
 
-    public function index() : void{
-        echo $this->templates->render('home.twig', ['username' => 'your_name']);
+        echo $this->templates->render('home.twig', [
+            'username' => 'your_name',
+            'cards' => $cards,
+        ]);
     }
-
-    
-}
+} 
 ?>

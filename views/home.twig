@@ -1,8 +1,57 @@
-{% extends "base.twig" %}
-{% block title %}{{Titre}}{% endblock %}
+{% extends 'base.twig' %}
+
+{% block title %}Ma collection MTG{% endblock %}
+
 {% block maincontent %}
-<h1>Collection de {{ username }}</h1>
-<pre>
-{{ dump(username) }}
-</pre>
+<div class="container">
+    <h3>Collection de {{ username }}</h3>
+
+    <table class="striped highlight responsive-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Nom</th>
+                <th>Coût</th>
+                <th>Type</th>
+                <th>Rareté</th>
+                <th>F / E</th>
+                <th>Extension</th>
+                <th>Illustrateur</th>
+                <th>Options</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for card in cards %}
+            <tr>
+                <td><img src="{{ card.urlImg }}" alt="{{ card.name }}" width="100"></td>
+                <td>{{ card.name }}</td>
+                <td>{{ card.cost }}</td>
+                <td>{{ card.types }}</td>
+                <td>{{ card.rarity }}</td>
+                <td>
+                    {% if card.power is not null %}
+                        {{ card.power }} / {{ card.toughness }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ card.extension }}</td>
+                <td>{{ card.illustrator }}</td>
+                <td>
+                    <a href="index.php?action=edit&id={{ card.id }}" class="btn-floating btn-small waves-effect waves-light blue">
+                        <i class="material-icons">edit</i>
+                    </a>
+                    <a href="index.php?action=delete&id={{ card.id }}" class="btn-floating btn-small waves-effect waves-light red">
+                        <i class="material-icons">delete</i>
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9">Aucune carte dans la collection.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}

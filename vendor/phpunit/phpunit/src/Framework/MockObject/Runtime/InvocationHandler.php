@@ -60,11 +60,19 @@ final class InvocationHandler
         return $this->isMockObject;
     }
 
-    public function hasMatchers(): bool
+    public function hasInvocationCountRule(): bool
     {
         return array_any(
             $this->matchers,
-            static fn (Matcher $matcher) => $matcher->hasMatchers(),
+            static fn (Matcher $matcher) => $matcher->hasInvocationCountRule(),
+        );
+    }
+
+    public function hasParametersRule(): bool
+    {
+        return array_any(
+            $this->matchers,
+            static fn (Matcher $matcher) => $matcher->hasParametersRule(),
         );
     }
 
@@ -98,7 +106,7 @@ final class InvocationHandler
     /**
      * @throws TestDoubleSealedException
      */
-    public function expects(InvocationOrder $rule): InvocationMocker
+    public function expects(InvocationOrder $rule): InvocationMocker|InvocationStubber
     {
         if ($this->sealed) {
             throw new TestDoubleSealedException;
@@ -107,7 +115,15 @@ final class InvocationHandler
         $matcher = new Matcher($rule);
         $this->addMatcher($matcher);
 
-        return new InvocationMockerImplementation(
+        if ($this->isMockObject) {
+            return new InvocationMockerImplementation(
+                $this,
+                $matcher,
+                ...$this->configurableMethods,
+            );
+        }
+
+        return new InvocationStubberImplementation(
             $this,
             $matcher,
             ...$this->configurableMethods,

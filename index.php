@@ -8,6 +8,12 @@ use Twig\Extension\DebugExtension;
 use Twig\Loader\FilesystemLoader;
 use controllers\MainController;
 
+use services\CardService;
+
+$cardService = new CardService();
+$cards = $cardService->getAllCards();
+
+
 $loader = new FilesystemLoader(__DIR__ . '/views');
 
 $twig = new Environment($loader, [
