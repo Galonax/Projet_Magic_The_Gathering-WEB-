@@ -1,0 +1,4 @@
+/vendor/
+/config/dev.ini
+/config/tests.ini
+.idea/

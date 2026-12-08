@@ -3,8 +3,14 @@
         "twig/twig": "^3.27.1"
     },
     "autoload": {
-    "psr-4": { "helpers\\": ["helpers/"] }
+    "psr-4": { "helpers\\": ["helpers/"],
+                "controllers\\": ["controllers/"],
+                "config\\": ["config/"],
+                "models\\": ["models/"],
+                "services\\": ["services/"]}
+    },
+    "require-dev": {
+        "phpunit/phpunit": "13"
     }
+    
 }
-
-
