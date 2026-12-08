@@ -19,6 +19,14 @@ class ComposerStaticInit51be4cb460270dd655066b459dc7c505
     );
 
     public static $prefixLengthsPsr4 = array (
+        's' =>
+        array (
+            'services\\' => 9,
+        ),
+        'm' =>
+        array (
+            'models\\' => 7,
+        ),
         'h' =>
         array (
             'helpers\\' => 8,
@@ -26,6 +34,7 @@ class ComposerStaticInit51be4cb460270dd655066b459dc7c505
         'c' =>
         array (
             'controllers\\' => 12,
+            'config\\' => 7,
         ),
         'T' =>
         array (
@@ -47,6 +56,14 @@ class ComposerStaticInit51be4cb460270dd655066b459dc7c505
     );
 
     public static $prefixDirsPsr4 = array (
+        'services\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/services',
+        ),
+        'models\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/models',
+        ),
         'helpers\\' =>
         array (
             0 => __DIR__ . '/../..' . '/helpers',
@@ -54,6 +71,10 @@ class ComposerStaticInit51be4cb460270dd655066b459dc7c505
         'controllers\\' =>
         array (
             0 => __DIR__ . '/../..' . '/controllers',
+        ),
+        'config\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/config',
         ),
         'Twig\\' =>
         array (

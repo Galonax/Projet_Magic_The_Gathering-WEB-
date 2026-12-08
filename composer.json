@@ -4,9 +4,13 @@
     },
     "autoload": {
     "psr-4": { "helpers\\": ["helpers/"],
-                "controllers\\": ["controllers/"]}
+                "controllers\\": ["controllers/"],
+                "config\\": ["config/"],
+                "models\\": ["models/"],
+                "services\\": ["services/"]}
     },
     "require-dev": {
         "phpunit/phpunit": "13"
     }
+    
 }
