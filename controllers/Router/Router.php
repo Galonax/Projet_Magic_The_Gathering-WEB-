@@ -9,6 +9,8 @@ use controllers\Router\Route\RouteAddExtension;
 use controllers\Router\Route\RouteLogs;
 use controllers\Router\Route\RouteLogin;
 use controllers\Router\Route\RouteIndex;
+use controllers\Router\Route\RouteEditCard;
+use controllers\Router\Route\RouteDelCard;
 
 use Twig\Environment;
 
@@ -43,6 +45,8 @@ class Router
         "add-card-extension" => new RouteAddExtension($this->ctrlList["card"]),
         "logs"               => new RouteLogs($this->ctrlList["main"]),
         "login"              => new RouteLogin($this->ctrlList["main"]),
+        "edit-card" => new RouteEditCard($this->ctrlList["card"]),
+        "del-card"  => new RouteDelCard($this->ctrlList["main"]),
         ];
     }
 

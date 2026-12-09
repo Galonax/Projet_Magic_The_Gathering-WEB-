@@ -14,14 +14,15 @@ class MainController
         $this->templates = $templates;
     }
 
-    public function index() : void
+    public function index(?string $message = null): void
     {
         $cardService = new CardService();
         $cards = $cardService->getAllCards();
 
         echo $this->templates->render('home.twig', [
             'username' => 'your_name',
-            'cards' => $cards,
+            'cards'    => $cards,
+            'message'  => $message,
         ]);
     }
 

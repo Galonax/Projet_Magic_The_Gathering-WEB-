@@ -2,4 +2,7 @@
 {% block title %}Ajouter une carte{% endblock %}
 {% block maincontent %}
     <h1>Ajouter une carte</h1>
+    {% if idCard %}
+        <p>Modification de la carte : {{ idCard }}</p>
+    {% endif %}
 {% endblock %}

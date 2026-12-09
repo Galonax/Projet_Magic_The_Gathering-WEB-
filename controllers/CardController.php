@@ -13,16 +13,18 @@ class CardController
         $this->templates = $templates;
     }
 
-    public function displayAddCard(): void
+    public function displayAddCard(?string $idCard = null): void
     {
-        echo $this->templates->render('add-card.twig');
+        echo $this->templates->render('add-card.twig', [
+            'idCard' => $idCard,
+        ]);
     }
 
     public function displayAddExtension(): void
     {
         echo $this->templates->render('add-extension.twig');
     }
-    
+
 }
 
 
