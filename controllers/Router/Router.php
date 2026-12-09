@@ -2,10 +2,14 @@
 
 namespace controllers\Router;
 
+use controllers\MainController;
 use controllers\CardController;
 use controllers\Router\Route\RouteAddCard;
-use controllers\MainController;
+use controllers\Router\Route\RouteAddExtension;
+use controllers\Router\Route\RouteLogs;
+use controllers\Router\Route\RouteLogin;
 use controllers\Router\Route\RouteIndex;
+
 use Twig\Environment;
 
 class Router
@@ -34,8 +38,11 @@ class Router
     private function createRouteList()
     {
         $this->routeList = [
-            "index"    => new RouteIndex($this->ctrlList["main"]),
-            "add-card" => new RouteAddCard($this->ctrlList["card"]),
+        "index"              => new RouteIndex($this->ctrlList["main"]),
+        "add-card"           => new RouteAddCard($this->ctrlList["card"]),
+        "add-card-extension" => new RouteAddExtension($this->ctrlList["card"]),
+        "logs"               => new RouteLogs($this->ctrlList["main"]),
+        "login"              => new RouteLogin($this->ctrlList["main"]),
         ];
     }
 
@@ -56,3 +63,5 @@ class Router
 
     
 }
+
+?>

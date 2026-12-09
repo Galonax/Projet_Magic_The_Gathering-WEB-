@@ -32,3 +32,5 @@ abstract class Route
 
     abstract public function post($params = []);
 }
+
+?>

@@ -25,3 +25,5 @@ class RouteIndex extends Route
         $this->controller->index();
     }
 }
+
+?>
