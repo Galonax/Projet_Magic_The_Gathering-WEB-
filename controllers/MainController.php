@@ -20,7 +20,7 @@ class MainController
         $cards = $cardService->getAllCards();
 
         echo $this->templates->render('home.twig', [
-            'username' => 'your_name',
+            'username' => 'Galonax',
             'cards'    => $cards,
             'message'  => $message,
         ]);
