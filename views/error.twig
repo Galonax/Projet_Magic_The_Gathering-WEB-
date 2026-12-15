@@ -1,0 +1,11 @@
+{% extends "base.twig" %}
+{% block title %}Erreur{% endblock %}
+{% block maincontent %}
+<div class="container">
+    <h3>Oups, une erreur est survenue</h3>
+    <div class="card-panel red lighten-4">
+        <p>{{ message }}</p>
+    </div>
+    <a href="index.php" class="btn waves-effect waves-light">Retour à l'accueil</a>
+</div>
+{% endblock %}

@@ -1,10 +1,10 @@
 <?php
 
 namespace controllers\Router\Route;
+use Exception;
 
 use controllers\MainController;
 use controllers\Router\Route;
-
 class RouteIndex extends Route
 {
     private MainController $controller;

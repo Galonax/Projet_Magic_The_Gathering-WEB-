@@ -1,6 +1,7 @@
 <?php
 
 namespace controllers\Router\Route;
+use Exception;
 
 use controllers\CardController;
 use controllers\Router\Route;

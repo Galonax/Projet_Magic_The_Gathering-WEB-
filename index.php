@@ -14,5 +14,13 @@ $twig = new Environment($loader, [
 
 $twig->addExtension(new DebugExtension());
 
-$router = new Router($twig);
-$router->routing($_GET, $_POST);
+try {
+    $router = new Router($twig);
+    $router->routing($_GET, $_POST);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo $twig->render('error.twig', [
+        'message' => $e->getMessage(),
+    ]);
+}
+?>
