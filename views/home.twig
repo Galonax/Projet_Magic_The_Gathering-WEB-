@@ -6,9 +6,7 @@
 <div class="container">
     <h3>Collection de {{ username }}</h3>
 
-    {% if message %}
-        <div class="card-panel green lighten-4">{{ message }}</div>
-    {% endif %}
+    {% include 'message.twig' %}
     
     <table class="striped highlight responsive-table">
         <thead>

@@ -40,6 +40,6 @@ VALUES
  
  ('01a25483-a4b4-7ee2-9cfb-744fa3df2022', 'Lotus Noir', '{0}', 'Artifact',
  NULL,
- 'Sacrifice this artifact: Add three mana of any one color.', 'Mytique', NULL, NULL,
+ 'Sacrifice this artifact: Add three mana of any one color.', 'Rare-Mythique', NULL, NULL,
  'Magic 2010', 'Chris Rahn',
  'https://cards.scryfall.io/display/front/b/d/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd.webp?1783939332');

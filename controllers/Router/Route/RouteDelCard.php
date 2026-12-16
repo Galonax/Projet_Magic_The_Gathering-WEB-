@@ -2,15 +2,15 @@
 
 namespace controllers\Router\Route;
 
-use controllers\MainController;
+use controllers\CardController;
 use controllers\Router\Route;
 use Exception;
 
 class RouteDelCard extends Route
 {
-    private MainController $controller;
+    private CardController $controller;
 
-    public function __construct(MainController $controller)
+    public function __construct(CardController $controller)
     {
         parent::__construct();
         $this->controller = $controller;
@@ -19,15 +19,17 @@ class RouteDelCard extends Route
     public function get($params = [])
     {
         try {
-            $id = $this->getParam($params, 'id', false);
-            $this->controller->index("La carte $id a bien été supprimée.");
+            $idCard = $this->getParam($params, 'id', false);
         } catch (Exception $e) {
-            $this->controller->index("Identifiant de carte manquant.");
+            $this->controller->deleteCardAndIndex();
+            return;
         }
+        $this->controller->deleteCardAndIndex($idCard);
     }
 
     public function post($params = [])
     {
+        $this->get($params);
     }
 }
 

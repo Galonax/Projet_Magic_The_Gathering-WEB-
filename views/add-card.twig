@@ -1,38 +1,44 @@
 {% extends "base.twig" %}
-{% block title %}Ajouter une carte{% endblock %}
+{% block title %}{{ card ? 'Modifier une carte' : 'Ajouter une carte' }}{% endblock %}
 {% block maincontent %}
 
 <div class="container">
-    <h3>{% if idCard %}Modifier une carte{% else %}Ajouter une carte{% endif %}</h3>
+    <h3>{{ card ? 'Modifier une carte' : 'Ajouter une carte' }}</h3>
 
-    {% if idCard %}
-        <p>Modification de la carte : {{ idCard }}</p>
+    {% include 'message.twig' %}
+
+    {% if card %}
+    <p>Modification de la carte : <strong>{{ card.name }}</strong></p>
     {% endif %}
 
-    <form action="index.php?action=add-card" method="post">
+    <form action="index.php?action={{ card ? 'edit-card' : 'add-card' }}" method="post">
+
+        {% if card %}
+        <input type="hidden" name="id" value="{{ card.id }}">
+        {% endif %}
+
         <div class="row">
             <div class="input-field col s12 m8">
-                <input id="name" name="name" type="text" required>
-                <label for="name">Nom</label>
+                <input id="name" name="name" type="text" value="{{ card.name ?? '' }}" required>
+                <label for="name" class="{{ card ? 'active' : '' }}">Nom</label>
             </div>
             <div class="input-field col s12 m4">
-                <input id="cost" name="cost" type="text" required>
-                <label for="cost">Coût (ex : {G})</label>
+                <input id="cost" name="cost" type="text" value="{{ card.cost ?? '' }}" required>
+                <label for="cost" class="{{ card ? 'active' : '' }}">Coût (ex : {G})</label>
             </div>
         </div>
 
         <div class="row">
             <div class="input-field col s12 m8">
-                <input id="types" name="types" type="text" required>
-                <label for="types">Types (ex : Créature - Elfe et druide)</label>
+                <input id="types" name="types" type="text" value="{{ card.types ?? '' }}" required>
+                <label for="types" class="{{ card ? 'active' : '' }}">Types (ex : Créature - Elfe et druide)</label>
             </div>
             <div class="input-field col s12 m4">
                 <select id="rarity" name="rarity" required>
-                    <option value="disabled selected">Choisir</option>
-                    <option value="Commune">Commune</option>
-                    <option value="Peu commune">Peu commune</option>
-                    <option value="Rare">Rare</option>
-                    <option value="Mytique">Mytique</option>
+                    <option value="" disabled {{ card ? '' : 'selected' }}>Choisir</option>
+                    {% for r in ['Commune', 'Peu commune', 'Rare', 'Rare-Mythique'] %}
+                    <option value="{{ r }}" {% if card and card.rarity == r %}selected{% endif %}>{{ r }}</option>
+                    {% endfor %}
                 </select>
                 <label for="rarity">Rareté</label>
             </div>
@@ -40,47 +46,47 @@
 
         <div class="row">
             <div class="input-field col s12">
-                <textarea id="flavortext" name="flavortext" class="materialize-textarea"></textarea>
-                <label for="flavortext">Texte d'ambiance</label>
+                <textarea id="flavortext" name="flavortext" class="materialize-textarea">{{ card.flavortext ?? '' }}</textarea>
+                <label for="flavortext" class="{{ card ? 'active' : '' }}">Texte d'ambiance</label>
             </div>
         </div>
 
         <div class="row">
             <div class="input-field col s12">
-                <textarea id="textbox" name="textbox" class="materialize-textarea"></textarea>
-                <label for="textbox">Texte de la carte</label>
+                <textarea id="textbox" name="textbox" class="materialize-textarea">{{ card.textbox ?? '' }}</textarea>
+                <label for="textbox" class="{{ card ? 'active' : '' }}">Texte de la carte</label>
             </div>
         </div>
 
         <div class="row">
             <div class="input-field col s6 m3">
-                <input id="power" name="power" type="number">
-                <label for="power">Force</label>
+                <input id="power" name="power" type="number" value="{{ card.power ?? '' }}">
+                <label for="power" class="{{ card ? 'active' : '' }}">Force</label>
             </div>
             <div class="input-field col s6 m3">
-                <input id="toughness" name="toughness" type="number">
-                <label for="toughness">Endurance</label>
+                <input id="toughness" name="toughness" type="number" value="{{ card.toughness ?? '' }}">
+                <label for="toughness" class="{{ card ? 'active' : '' }}">Endurance</label>
             </div>
             <div class="input-field col s12 m6">
-                <input id="extension" name="extension" type="text" required>
-                <label for="extension">Extension</label>
+                <input id="extension" name="extension" type="text" value="{{ card.extension ?? '' }}" required>
+                <label for="extension" class="{{ card ? 'active' : '' }}">Extension</label>
             </div>
         </div>
 
         <div class="row">
             <div class="input-field col s12 m6">
-                <input id="illustrator" name="illustrator" type="text" required>
-                <label for="illustrator">Illustrateur</label>
+                <input id="illustrator" name="illustrator" type="text" value="{{ card.illustrator ?? '' }}" required>
+                <label for="illustrator" class="{{ card ? 'active' : '' }}">Illustrateur</label>
             </div>
             <div class="input-field col s12 m6">
-                <input id="urlImg" name="urlImg" type="url" required>
-                <label for="urlImg">URL de l'image</label>
+                <input id="urlImg" name="urlImg" type="url" value="{{ card.urlImg ?? '' }}" required>
+                <label for="urlImg" class="{{ card ? 'active' : '' }}">URL de l'image</label>
             </div>
         </div>
 
         <button class="btn waves-effect waves-light blue darken-3" type="submit">
-            Enregistrer
-            <i class="material-icons right">save</i>
+            {{ card ? 'Modifier' : 'Enregistrer' }}
+            <i class="material-icons right">{{ card ? 'edit' : 'save' }}</i>
         </button>
         <a href="index.php" class="btn-flat">Annuler</a>
     </form>

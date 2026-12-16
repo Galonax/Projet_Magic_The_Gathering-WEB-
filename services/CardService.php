@@ -14,10 +14,6 @@ class CardService
         $this->cardDAO = new CardDAO();
     }
 
-    /**
-     * Renvoie toutes les cartes sous forme d'objets Card
-     * @return Card[]
-     */
     
     public function getAllCards(): array
     {
@@ -30,10 +26,6 @@ class CardService
         return $cards;
     }
 
-    /**
-     * Renvoie une carte par son id
-     * @throws Exception si la carte n'existe pas
-     */
 
     public function getCardByID(string $id): Card
     {
@@ -42,4 +34,26 @@ class CardService
         $card->hydrate($data);
         return $card;
     }
+
+    public function createCard(array $data): bool
+    {
+        $data['id'] = uniqid();
+
+        $card = new Card();
+        $card->hydrate($data);
+
+        return $this->cardDAO->createCard($card) > 0;
+    }
+
+        public function deleteCard(string $id): bool
+        {
+            return $this->cardDAO->deleteCard($id) > 0;
+        }
+
+        public function updateCard(array $data): bool
+        {
+            $card = new Card();
+            $card->hydrate($data);
+            return $this->cardDAO->updateCard($card) > 0;
+        }
 }

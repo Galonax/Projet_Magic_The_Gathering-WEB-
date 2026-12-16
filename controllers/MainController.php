@@ -2,6 +2,7 @@
 
 namespace controllers;
 
+use helpers\Message;
 use services\CardService;
 use Twig\Environment;
 
@@ -14,7 +15,7 @@ class MainController
         $this->templates = $templates;
     }
 
-    public function index(?string $message = null): void
+    public function index(?Message $message = null): void
     {
         $cardService = new CardService();
         $cards = $cardService->getAllCards();
@@ -35,5 +36,4 @@ class MainController
     {
         echo $this->templates->render('login.twig');
     }
-} 
-?>
+}

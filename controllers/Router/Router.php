@@ -46,7 +46,7 @@ class Router
         "logs"               => new RouteLogs($this->ctrlList["main"]),
         "login"              => new RouteLogin($this->ctrlList["main"]),
         "edit-card" => new RouteEditCard($this->ctrlList["card"]),
-        "del-card"  => new RouteDelCard($this->ctrlList["main"]),
+        "del-card" => new RouteDelCard($this->ctrlList["card"]),
         ];
     }
 
