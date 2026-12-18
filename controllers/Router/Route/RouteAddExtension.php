@@ -1,10 +1,11 @@
 <?php
 
 namespace controllers\Router\Route;
-use Exception;
 
 use controllers\CardController;
 use controllers\Router\Route;
+use helpers\Message;
+use Exception;
 
 class RouteAddExtension extends Route
 {
@@ -23,7 +24,18 @@ class RouteAddExtension extends Route
 
     public function post($params = [])
     {
-        // Vide
+        try {
+            // On renomme les champs du formulaire en name/code pour l'hydratation
+            $data = [
+                "name" => $this->getParam($params, "extensionName", false),
+                "code" => $this->getParam($params, "extensionCode", false),
+            ];
+        } catch (Exception $e) {
+            $this->controller->displayAddExtension(Message::error($e->getMessage()));
+            return;
+        }
+
+        $this->controller->addExtension($data);
     }
 }
 

@@ -48,7 +48,7 @@ class CardDAO extends BasePDODAO
             $card->getRarity(),
             $card->getPower(),
             $card->getToughness(),
-            $card->getExtension(),
+            $card->getExtension()?->getId(),
             $card->getIllustrator(),
             $card->getUrlImg(),
         ]);
@@ -74,7 +74,7 @@ class CardDAO extends BasePDODAO
             $result = $this->execRequest($sql, [
                 $card->getName(), $card->getCost(), $card->getTypes(),
                 $card->getFlavortext(), $card->getTextbox(), $card->getRarity(),
-                $card->getPower(), $card->getToughness(), $card->getExtension(),
+                $card->getPower(), $card->getToughness(), $card->getExtension()?->getId(),
                 $card->getIllustrator(), $card->getUrlImg(),
                 $card->getId(),
             ]);

@@ -43,3 +43,27 @@ VALUES
  'Sacrifice this artifact: Add three mana of any one color.', 'Rare-Mythique', NULL, NULL,
  'Magic 2010', 'Chris Rahn',
  'https://cards.scryfall.io/display/front/b/d/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd.webp?1783939332');
+
+
+ 
+CREATE TABLE extensions (
+    id   INT          NOT NULL AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    code VARCHAR(50)  NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+INSERT INTO extensions (name, code) VALUES
+    ('Alpha', 'lea'),
+    ('Magic Origin', 'ori');
+
+SELECT DISTINCT extension FROM card;
+
+ALTER TABLE card DROP COLUMN extension;
+ALTER TABLE card ADD extension_id;
+
+ALTER TABLE card CHANGE extension extension_id INT;
+ALTER TABLE card ADD CONSTRAINT fk_card_extension
+    FOREIGN KEY (extension_id) REFERENCES extensions (id);

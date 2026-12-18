@@ -68,8 +68,16 @@
                 <label for="toughness" class="{{ card ? 'active' : '' }}">Endurance</label>
             </div>
             <div class="input-field col s12 m6">
-                <input id="extension" name="extension" type="text" value="{{ card.extension ?? '' }}" required>
-                <label for="extension" class="{{ card ? 'active' : '' }}">Extension</label>
+                <select id="extension" name="extension" required>
+                    <option value="" disabled {{ card ? '' : 'selected' }}>Choisir</option>
+                    {% for ext in extensions %}
+                    <option value="{{ ext.id }}" {% if card and card.extension and card.extension.id == ext.id %}selected{% endif %}>{{ ext.name }}</option>
+                    {% endfor %}
+                </select>
+                <label for="extension">Extension</label>
+                {% if extensions is empty %}
+                <span class="helper-text">Aucune extension : <a href="index.php?action=add-card-extension">en créer une</a></span>
+                {% endif %}
             </div>
         </div>
 

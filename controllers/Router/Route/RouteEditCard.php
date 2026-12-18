@@ -43,7 +43,7 @@ class RouteEditCard extends Route
                 "textbox"     => $this->getParam($params, "textbox", true),
                 "power"       => $this->getParam($params, "power", true),
                 "toughness"   => $this->getParam($params, "toughness", true),
-                "extension"   => $this->getParam($params, "extension", false),
+                "extension"   => intval($this->getParam($params, "extension", false)),
                 "illustrator" => $this->getParam($params, "illustrator", false),
                 "urlImg"      => $this->getParam($params, "urlImg", false),
             ];
