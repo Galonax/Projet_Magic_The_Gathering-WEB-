@@ -4,6 +4,7 @@ namespace controllers;
 
 use helpers\Message;
 use services\CardService;
+use services\LogService;
 use Twig\Environment;
 
 class MainController
@@ -27,9 +28,34 @@ class MainController
         ]);
     }
 
-    public function displayLogs(): void
+    public function displayLogs(?int $month = null, ?int $year = null): void
     {
-        echo $this->templates->render('logs.twig');
+        $logService = new LogService();
+        $availableLogs = $logService->getAvailableLogs();
+
+        // Par défaut : le mois le plus récent
+        if (($month === null || $year === null) && !empty($availableLogs)) {
+            $month = $availableLogs[0]['month'];
+            $year  = $availableLogs[0]['year'];
+        }
+
+        $entries = [];
+        $message = null;
+        if ($month !== null && $year !== null) {
+            try {
+                $entries = $logService->getEntries($month, $year);
+            } catch (\Throwable $e) {
+                $message = Message::error($e->getMessage());
+            }
+        }
+
+        echo $this->templates->render('logs.twig', [
+            'logs'          => $availableLogs,
+            'entries'       => $entries,
+            'selectedMonth' => $month,
+            'selectedYear'  => $year,
+            'message'       => $message,
+        ]);
     }
 
     public function displayLogin(): void
@@ -37,3 +63,5 @@ class MainController
         echo $this->templates->render('login.twig');
     }
 }
+
+?>

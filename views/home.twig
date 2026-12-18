@@ -37,7 +37,13 @@
                         -
                     {% endif %}
                 </td>
-                <td>{{ card.extension }}</td>
+                <td>
+                    {% if card.extension %}
+                        <i class="ss ss-{{ card.extension.code }}"></i> {{ card.extension.name }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
                 <td>{{ card.illustrator }}</td>
                 <td>
                     <a href="index.php?action=edit-card&id={{ card.id }}" class="btn-floating btn-small waves-effect waves-light blue">

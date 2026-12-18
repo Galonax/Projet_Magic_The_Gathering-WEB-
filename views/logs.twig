@@ -1,7 +1,60 @@
 {% extends "base.twig" %}
-{% block title %}Logs{% endblock %}
+{% block title %}Journal des actions{% endblock %}
 {% block maincontent %}
 <div class="container">
-    <h1>Logs</h1>
+    <h3>Journal des actions</h3>
+
+    {% include 'message.twig' %}
+
+    {% if logs is empty %}
+        <div class="card-panel light-blue lighten-4">
+            Aucune action enregistrée pour le moment. Ajoute, modifie ou supprime une carte et reviens ici.
+        </div>
+    {% else %}
+        {% set actionLabels = {'CREATE': 'Création', 'UPDATE': 'Modification', 'DELETE': 'Suppression'} %}
+        <div class="row">
+            <div class="col s12 m3">
+                <div class="collection">
+                    {% for log in logs %}
+                        <a href="index.php?action=logs&amp;month={{ log.month }}&amp;year={{ log.year }}"
+                           class="collection-item {{ log.month == selectedMonth and log.year == selectedYear ? 'active' : '' }}">
+                            {{ log.label }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col s12 m9">
+                {% if entries is empty %}
+                    <p>Aucune ligne pour cette période.</p>
+                {% else %}
+                    <table class="striped responsive-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in entries %}
+                            <tr>
+                                <td>{{ entry.date }}</td>
+                                <td>
+                                    <span class="chip {{ entry.status == 'SUCCESS' ? 'green lighten-3' : 'red lighten-3' }}">
+                                        {{ entry.status == 'SUCCESS' ? 'Succès' : 'Échec' }}
+                                    </span>
+                                </td>
+                                <td>{{ actionLabels[entry.action] ?? entry.action }}</td>
+                                <td>{{ entry.details }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
 </div>
 {% endblock %}
